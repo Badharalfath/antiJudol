@@ -1,0 +1,56 @@
+%% Flowchart 1: Web Service Server - Ekstensi
+
+flowchart TD
+    A(["Mulai"])
+
+    B[/"Mendapatkan data kandidat
+    iklan dari halaman web"/]
+
+    C["Memanggil endpoint
+    POST /collect"]
+
+    D["Input parameter
+    entries: Array"]
+
+    E{"Respon
+    Berhasil?"}
+
+    F["Menampilkan pesan error
+    pada pengguna"]
+
+    G["Menyimpan Kandidat
+    ke reports.json"]
+
+    H["Memanggil endpoint
+    POST /admin/flush"]
+
+    I["Input parameter
+    x-admin-token: String
+    batchSize: Number"]
+
+    J{"Respon
+    Berhasil?"}
+
+    K["Menampilkan pesan error
+    pada pengguna"]
+
+    L["Mengirim batch kandidat
+    ke OpenAI melalui
+    performFlush()"]
+
+    M(["Selesai"])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- "Tidak" --> F
+    F --> M
+    E -- "Ya" --> G
+    G --> H
+    H --> I
+    I --> J
+    J -- "Tidak" --> K
+    K --> M
+    J -- "Ya" --> L
+    L --> M

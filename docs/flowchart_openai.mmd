@@ -1,0 +1,39 @@
+%% Flowchart 2: Web Service Server - OpenAI
+
+flowchart TD
+    A(["Mulai"])
+
+    B[/"Mendapatkan batch kandidat
+    dari performFlush()"/]
+
+    C["Memanggil endpoint
+    POST api.openai.com
+    /v1/chat/completions"]
+
+    D["Input parameter
+    model: String
+    temperature: Number
+    messages: Array
+    Authorization: Bearer
+    API_KEY"]
+
+    E{"Respon
+    Berhasil?"}
+
+    F["Menampilkan pesan error
+    pada pengguna"]
+
+    G["Memperbarui rules.json
+    berdasarkan hasil
+    klasifikasi"]
+
+    H(["Selesai"])
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -- "Tidak" --> F
+    F --> H
+    E -- "Ya" --> G
+    G --> H

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiJudol Detection Test</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .test-case {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .test-case h3 {
+            margin-top: 0;
+        }
+
+        .ad-container {
+            border: 2px dashed red;
+            padding: 10px;
+            background: #fff0f0;
+            margin-top: 10px;
+        }
+
+        .note {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>AntiJudol Detection Test Page (Test Case #1)</h1>
+    <p>This page is designed to trigger the detection logic of the AntiJudol extension. Open the **Console** (F12) to
+        see logs.</p>
+
+    <!-- CASE 1: SUSPICIOUS (Score 3-4) -->
+    <div class="test-case">
+        <h3>1. Suspicious Element (Expected: Reported, Not Blocked)</h3>
+        <p>This element has a gambling keyword in the URL but not enough to reach the block threshold (5).</p>
+        <p class="note">Expected behavior: Element remains visible. Background script receives a report.</p>
+
+        <div class="ad-container">
+            <!-- URL contains 'slot' (+3). Text is safe. Total = 3. -->
+            <a href="http://example.com/slot-machine-demo">
+                Play Demo Logic Game
+            </a>
+        </div>
+    </div>
+
+    <!-- CASE 2: BLOCKED (Score >= 5) -->
+    <div class="test-case">
+        <h3>2. Definite Gambling Ad (Expected: Blocked/Hidden)</h3>
+        <p>This element has keywords in both URL and Text.</p>
+        <p class="note">Expected behavior: The red box below should disappear (display: none).</p>
+
+        <div class="ad-container" id="should-be-hidden">
+            <!-- URL 'judi' (+3) + Text 'Judi' (+4) = 7 -->
+            <a href="http://example.com/situs-judi-online">
+                Situs Judi Terbaik 2024
+            </a>
+            <br>
+            <img src="https://via.placeholder.com/300x250?text=SLOT+GACOR" alt="Slot Gacor Maxwin">
+        </div>
+    </div>
+
+    <!-- CASE 3: KNOWN REDIRECT (Score >= 5) -->
+    <div class="test-case">
+        <h3>3. Known Redirect Domain (Expected: Blocked/Hidden)</h3>
+        <p>This links to a domain in the known redirect list.</p>
+        <p class="note">Expected behavior: The red box below should disappear.</p>
+
+        <div class="ad-container">
+            <!-- 'stkawaii.com' is in knownRedirectDomains (+5) -->
+            <a href="http://stkawaii.com">
+                Watch Anime Free
+            </a>
+        </div>
+    </div>
+
+    <!-- CASE 4: POPUP BLOCKING -->
+    <div class="test-case">
+        <h3>4. Popup Blocking</h3>
+        <p>Click the button below. It tries to open a gambling link in a new tab.</p>
+        <p class="note">Expected behavior: Popup is blocked/closed immediately. Check console for "Popup blocked".</p>
+
+        <button id="btn-popup">Trigger Gambling Popup</button>
+    </div>
+
+    <script>
+        document.getElementById('btn-popup').addEventListener('click', () => {
+            // 'slot' keyword in URL -> should be blocked by window.open override
+            window.open('http://example.com/slot-gacor-win', '_blank');
+        });
+
+        console.log("Test page loaded. Waiting for extension to scan...");
+    </script>
+</body>
+
+</html>
